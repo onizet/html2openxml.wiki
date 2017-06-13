@@ -1,16 +1,3 @@
-Welcome to the html2openxml wiki!
-* Summary
-	* How to start ?
-	* [Links and anchors](LinksAnchor)
-	* [Image Processing](ImageProcessing)
-	* [Table](Table)
-	* [Preformatted text (&lt;pre&gt;)](PreTag)
-	* [Footnote references](Footnotes)
-	* [Page](PageBreak)
-	* [Style](MissingStyles)
-	* [Lists of Tags Supported](Tags-Supported)
-	* [Logging](Logging)
-
 ## How to start ?
 
 Create a new console application. Add a reference to DocumentFormat.OpenXml.dll (shipped with the [OpenXml SDK 2.0](http://www.microsoft.com/downloads/details.aspx?FamilyId=C6E744E5-36E9-45F5-8D8C-331DF206E0D0&displaylang=en)).
