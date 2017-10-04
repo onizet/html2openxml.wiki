@@ -34,7 +34,7 @@ No border attribute or a border="0" will hide the border on the word document.
 </table>
 ```
 
-![](Table_rowcolspan.png)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_rowcolspan.png)
 
 ## Vertical text is supported
 
@@ -50,7 +50,7 @@ No border attribute or a border="0" will hide the border on the word document.
 </table>
 ```
 
-![](Table_verticaltext.png)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_verticaltext.png)
 
 ## Nested table
 
@@ -68,7 +68,7 @@ No border attribute or a border="0" will hide the border on the word document.
 </table>
 ```
 
-![](Table_nested.png)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_nested.png)
 
 Complex - ColSpan and RowSpan on the same cell
 
@@ -89,4 +89,4 @@ Complex - ColSpan and RowSpan on the same cell
 </table>
 ```
 
-![](Table_complex.png)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_complex.png)
