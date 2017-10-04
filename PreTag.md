@@ -9,7 +9,7 @@ both      spaces and
 line breaks
 </pre>
 ```
-![](PreTag_pre.jpg)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/PreTag_pre.jpg)
 
 By default, the converter renders them as a single table but you can turn this option off.
 This is useful for piece of code like what you see in the blog nowadays.
@@ -18,4 +18,4 @@ This is useful for piece of code like what you see in the blog nowadays.
 converter.RenderPreAsTable = false;
 ```
 
-![](PreTag_prenotable.png)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/PreTag_prenotable.png)
