@@ -84,7 +84,7 @@ border-width only support px units or these reserved keywords: medium, thick or 
 
 You can add a legend above or below an image.
 
-![](ImageProcessing_figcaption.jpg)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/ImageProcessing_figcaption.jpg)
 
 The synthax is similarly to the [&lt;figcaption&gt; tag](http://www.w3schools.com/html5/tag_figcaption.asp) included in Html5:
 ```html
