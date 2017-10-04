@@ -65,6 +65,7 @@ static void Main(string[]() args)
 
 Run your application and you will obtain:
 
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/Documentation_demo.jpg)
 
 ## See Also
 
