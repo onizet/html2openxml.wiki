@@ -3,7 +3,7 @@
 You can assign a style for all the paragraphs meet during the conversion. Of course, the style attributes on the tag are still applied over the specified default style.
 
 In this example, the **Intense Quote** style is used.
-![](MissingStyles_defaultstyle.png)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/MissingStyles_defaultstyle.png)
 
 C#
 ```c#
