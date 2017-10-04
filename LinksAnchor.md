@@ -19,7 +19,7 @@ Duis dictum leo quis ipsum tempor nec ultrices sapien elementum.
 </div>
 ```
 
-![](LinksAnchor_anchorlink.png)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/LinksAnchor_anchorlink.png)
 
 ## Embed an image inside an anchor:
 
@@ -30,4 +30,4 @@ Duis dictum leo quis ipsum tempor nec ultrices sapien elementum.
     <img alt="Wikipedia, the Free Encyclopedia" src="wikipedia.png" />
 </a>
 ```
-![](LinksAnchor_image link.png)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/LinksAnchor_image%20link.png)
