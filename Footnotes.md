@@ -8,10 +8,10 @@ The <abbr title="World Health Organization">WHO</abbr> was founded in 1948.
 ```
 
 in the document:
-![](Footnotes_footnotes.png)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/Footnotes_footnotes.png)
 
 at the bottom of the page:
-![](Footnotes_footnotes2.png)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/Footnotes_footnotes2.png)
 
 ## Link in foot notes
 
@@ -32,4 +32,4 @@ you can replace the footnotes by a document notes using:
 converter.AcronymPosition = AcronymPosition.DocumentEnd;
 ```
 
-![](Footnotes_docnotes.png)
+![](https://github.com/onizet/html2openxml/blob/dev/docs/images/Footnotes_docnotes.png)
