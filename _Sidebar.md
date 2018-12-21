@@ -12,3 +12,4 @@
 * [How to deliver a DOCX from server?](https://github.com/onizet/html2openxml/wiki/Serves-a-generated-docx-from-the-server)
 * [Prevent Document Edition](https://github.com/onizet/html2openxml/wiki/Prevent-Document-Edition)
 * [Convert dotx to docx](https://github.com/onizet/html2openxml/wiki/Convert-.dotx-to-.docx)
+* [Custom Document Properties](https://github.com/onizet/html2openxml/wiki/Custom-document-properties-in-a-docx)
