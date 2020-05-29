@@ -56,6 +56,6 @@ converter.HtmlStyles.StyleMissing += delegate(object sender, StyleEventArgs e)
 {
     Console.WriteLine(e.Name);
 };
-```html
+```
 
 Generally, you will load in memory an existing document template and append the Html conversion inside it. MS Word 2007 embeds a lot of informations (like styles, themes, document properties, ...) that you don't really want to bother with.
