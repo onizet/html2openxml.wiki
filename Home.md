@@ -1,6 +1,6 @@
 ## How to start ?
 
-Create a new console application. Add a reference to DocumentFormat.OpenXml.dll (shipped with the [OpenXml SDK 2.0](http://www.microsoft.com/downloads/details.aspx?FamilyId=C6E744E5-36E9-45F5-8D8C-331DF206E0D0&displaylang=en)).
+Create a new console application. Add a reference to NuGet pacakge [DocumentFormat.OpenXml.dll](https://www.nuget.org/packages/DocumentFormat.OpenXml).
 Add an html file and fill it with:
 
 ```html
@@ -13,7 +13,7 @@ Add an html file and fill it with:
           Looks how cool is <font size="x-large"><b>Open Xml</b></font>.
           Now with <font color="red"><u>HtmlToOpenXml</u></font>, it nevers been so easy to convert html.
           <p>
-               If you like it, add me a rating on <a href="http://notesforhtml2openxml.codeplex.com">codeplex</a>
+               If you like it, add me a rating on <a href="https://github.com/onizet/html2openxml">github</a>
           </p>
           <hr>
      </body>
@@ -28,7 +28,7 @@ using System.IO;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
-using NotesFor.HtmlToOpenXml;
+using HtmlToOpenXml;
 ...
 
 static void Main(string[]() args)
