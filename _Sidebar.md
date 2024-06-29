@@ -1,4 +1,4 @@
-* [How to start?](wiki)
+* [How to start?](Home)
 * [Hyperlinks and anchors](Hyperlinks)
 * [Image Processing](ImageProcessing)
 * [Table](Table)
