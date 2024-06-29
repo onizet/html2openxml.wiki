@@ -1,5 +1,5 @@
-* [How to start?](HowToStart)
-* [Links and anchors](LinksAnchor)
+* [How to start?](wiki#how-to-start-)
+* [Hyperlinks and anchors](Hyperlinks)
 * [Image Processing](ImageProcessing)
 * [Table](Table)
 * [Preformatted text (&lt;pre&gt;)](PreTag)
