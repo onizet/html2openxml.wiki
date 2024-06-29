@@ -1,4 +1,3 @@
-# Style
 
 ## Default style
 
