@@ -1,9 +1,8 @@
-## Table
-Styles defined in the &lt;table&gt; tag are applied inside the table’s elements.
+Styles defined in the `table` tag are applied inside the table’s elements.
 Defined width attributes in table is applied in the open xml document.
 No border attribute or a border="0" will hide the border on the word document.
 
-## Rowspan and columnspan are supported.
+## Rowspan and columnspan are supported
 
 ```html
 <table width="50%" align="center" border="1">
@@ -34,7 +33,7 @@ No border attribute or a border="0" will hide the border on the word document.
 </table>
 ```
 
-![](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_rowcolspan.png)
+![table with Row+Col span](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_rowcolspan.png)
 
 ## Vertical text is supported
 
@@ -50,7 +49,7 @@ No border attribute or a border="0" will hide the border on the word document.
 </table>
 ```
 
-![](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_verticaltext.png)
+![Table with vertical text](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_verticaltext.png)
 
 ## Nested table
 
@@ -68,7 +67,7 @@ No border attribute or a border="0" will hide the border on the word document.
 </table>
 ```
 
-![](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_nested.png)
+![Nested table](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_nested.png)
 
 Complex - ColSpan and RowSpan on the same cell
 
@@ -84,9 +83,40 @@ Complex - ColSpan and RowSpan on the same cell
     <tr>
         <td>Cell 2</td>
         <td>Value 2</td>
-        <td>Vaulue 3</td>
+        <td>Value 3</td>
     </tr>
 </table>
 ```
 
-![](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_complex.png)
+![Table with a cell containing both row span and col span](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_complex.png)
+
+## Column Definition
+
+`col` tag describing the styles of columns across the whole table. You may or may not place those tags inside a `colgroup` tag.
+
+The attribute `span` is supported to copy the styles on the next columns.
+
+```html
+<table width='100%'>
+<col style='color:#000000;background-color:seashell'/>
+<col style='text-align:center' span='2' />
+<thead>
+    <tr style='background-color:lightgray;font-weight:bold'>
+        <th>Attendee</th><th>Present?</th><th>Diet</th>
+    </tr>
+<thead>
+<tbody>
+<tr>
+    <td>Jane</td><td>Yes</td><td>Gluten free</td>
+</tr>
+<tr>
+    <td>Rick</td><td>No</td><td></td>
+</tr>
+<tr>
+    <td>Matt</td><td>Yes</td><td>Veggie</td>
+</tr>
+</tbody>
+</table>
+```
+
+![Table colgroup](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_colgroup.png)
