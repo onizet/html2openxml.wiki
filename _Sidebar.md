@@ -5,7 +5,7 @@
 * [Preformatted text (&lt;pre&gt;)](PreTag)
 * [Footnote references](Footnotes)
 * [Page](PageBreak)
-* [Style](MissingStyles)
+* [Style](Style)
 * [Lists of Tags Supported](Tags-Supported)
 * [Logging](Logging)
 ***
