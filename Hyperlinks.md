@@ -1,4 +1,3 @@
-# Hyperlinks
 
 ## External Links
 
