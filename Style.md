@@ -1,8 +1,36 @@
 
-## Default style
+## Stylesheet and style tag
+
+External stylesheets or `style` tag are ignored. The recommended solution is to "inline the css".
+You can use a library such as [PreMailer.Net](https://www.nuget.org/packages/PreMailer.Net) to move CSS to inline style attributes.
+
+```c#
+string html = ResourceHelper.GetString("Resources.CompleteRunTest.html");
+string css = ResourceHelper.GetString("Resources.style.css");
+var result = PreMailer.Net.PreMailer.MoveCssInline(html, css: css);
+html = result.Html;
+
+HtmlConverter converter = new HtmlConverter(mainPart);
+await converter.ParseHtml(html);
+```
+
+## OpenXml style mapping
 
 You can assign an OpenXml style for all the paragraphs met during the conversion. Style attributes on the tag are still applied over the specified default style.
 
+### Predefined Styles
+
+When the converter encounters some tags (as `a` and `h1`) and the styles are missing from the Word document, the text is displayed in raw format, which doesn't give a nice visual feedback.
+To circumvent this behavior, the converter will automatically insert the missing styles if needed.
+
+* Caption
+* Heading 1 to 6
+* HyperLink
+* TableGrid
+* Footnote and Endnote
+* Quote
+
+You can override the predefined styles by specifying yourself the style name in `converter.HtmlStyles.DefaultStyles`.
 In this example, the **Intense Quote** style is used.
 ![Predefined IntenseQuote sample](https://github.com/onizet/html2openxml/blob/dev/docs/images/MissingStyles_defaultstyle.png)
 
@@ -20,34 +48,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 Duis dictum leo quis ipsum tempor nec ultrices sapien elementum.
 ```
 
-## Stylesheet and style
-
-External stylesheets or `style` tag are ignored. The recommended solution is to "inline the css".
-You can use a library such as [PreMailer.Net](https://www.nuget.org/packages/PreMailer.Net) to move CSS to inline style attributes.
-
-```c#
-string html = ResourceHelper.GetString("Resources.CompleteRunTest.html");
-string css = ResourceHelper.GetString("Resources.style.css");
-var result = PreMailer.Net.PreMailer.MoveCssInline(html, css: css);
-html = result.Html;
-
-HtmlConverter converter = new HtmlConverter(mainPart);
-await converter.ParseHtml(html);
-```
-
-## Predefined Style
-
-When the converter encounters some tags (as `a` and `h1`) and the styles are missing from the Word document, the text is displayed in raw format, which doesn't give a nice visual feedback.
-To circumvent this behavior, the converter will automatically insert the missing styles if needed.
-
-* Caption
-* Heading 1 to 6
-* HyperLink
-* TableGrid
-* Footnote and Endnote
-* Quote
-
-## CSS Class
+### CSS Class
 
 If you wish to apply a specific style on an Html tag, you can use the native html `class` attribute.
 Each time the converter encounters the `class` attribute, it looks for a Style in the Word document with the same name (case insensitive).
@@ -65,7 +66,7 @@ If it is not found, you can provide your own OpenXml style definition.
 
 In this sample, the converter will try to find a style with the name **Standard_Table** and if not found, **TableWhite**.
 
-## Some texts does not apply the expected style
+### Provision your style
 
 If you add this line of code in the startup example and run it again, you will not see the "Heading 1" style applied.
 
