@@ -120,3 +120,17 @@ The attribute `span` is supported to copy the styles on the next columns.
 ```
 
 ![Table colgroup](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_colgroup.png)
+
+## Disordered table sections
+
+Table sections are always reordered such as header-body-footer.
+
+```html
+<table>
+    <tbody><tr><td>Body</td></tr><tbody>
+    <thead><tr><td>Header</td></tr><thead>
+    <tfoot><tr><td>Footer</td></tr><tfoot>
+</table>
+```
+
+![Reordered table sections](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_ordersection.png)
