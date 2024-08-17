@@ -2,6 +2,8 @@ Styles defined in the `table` tag are applied inside the table’s elements.
 Defined width attributes in table is applied in the open xml document.
 No border attribute or a border="0" will hide the border on the word document.
 
+**Disclaimer**: MacOS Pages globally respect the OpenXml specification, excepted for Table where it interprets badly. Column width, row and col span could appear messy.
+
 ## Rowspan and columnspan are supported
 
 ```html
