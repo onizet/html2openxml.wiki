@@ -6,6 +6,7 @@
 * [Footnote references](Footnotes)
 * [Page](PageBreak)
 * [Style](Style)
+* [RTL](Right-to-Left)
 * [Lists of Tags Supported](Tags-Supported)
 * [Logging](Logging)
 ***
