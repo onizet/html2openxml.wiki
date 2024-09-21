@@ -3,6 +3,38 @@
 By default, the image are automatically downloaded and inserted inside the word document.
 You can also provide your own mechanism to retrieve the image or provide credentials to read the data.
 
+## Supported Formats
+
+Those image formats are supported by OpenXml: `bmp`, `emf`, `gif`, `ico`, `jp2`, `jpe`, `jpeg`, `pcx`, `png`, `svg`, `tif`, `tiff`, `wmf`.
+Other extension such as `webP` must be first transformed to a supported format. You can achieve this by shipping your own implementation of `HtmlToOpenXml.IO.IWebRequest` or inherits from `HtmlToOpenXml.IO.DefaultWebRequest`.
+
+Example with nuget package [SixLabors.ImageSharp](https://www.nuget.org/packages/SixLabors.ImageSharp)
+```c#
+class WebPWebRequest : DefaultWebRequest
+{
+    protected override async Task<Resource> DownloadHttpFile(Uri requestUri, CancellationToken cancellationToken)
+    {
+        var resource = await base.DownloadHttpFile(requestUri, cancellationToken);
+        if (resource.Content is not null &&
+            requestUri.OriginalString.EndsWith(".webp", StringComparison.OrdinalIgnoreCase))
+        {
+            using var img = await Image.LoadAsync(resource.Content, cancellationToken);
+
+            var convertedStream = new System.IO.MemoryStream();
+            await img.SaveAsPngAsync(convertedStream, cancellationToken);
+            convertedStream.Position = 0L;
+            resource.Content.Dispose();
+            resource.Content = convertedStream;
+        }
+        return resource;
+    }
+}
+
+
+HtmlConverter converter = new HtmlConverter(mainPart, new WebPWebRequest());
+await converter.ParseBody(@"<img src='https://www.gstatic.com/webp/gallery/1.webp'>");
+```
+
 ## Inline (base 64)
 
 The library support the data URI format as specified by the IETF.
