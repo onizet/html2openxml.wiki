@@ -5,6 +5,9 @@ If you need to troubleshoot the IO access when downloading the images, you can e
 HtmlConverter converter = new HtmlConverter(mainPart, new DefaultWebRequest(null, logger));
 ```
 
+
+***
+
 # Before 2.4 (legacy)
 
 If you need to troubleshoot the conversion, it's possible to capture the silent error messages.
