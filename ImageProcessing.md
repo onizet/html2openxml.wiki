@@ -1,11 +1,24 @@
-# Image processing
 
-By default, the image are automatically downloaded and inserted inside the word document.
+The image are automatically downloaded and inserted inside the word document as embedded resources.
 You can also provide your own mechanism to retrieve the image or provide credentials to read the data.
 
-## Supported Formats
+# Supported Formats
 
-Those image formats are supported by OpenXml: `bmp`, `emf`, `gif`, `ico`, `jp2`, `jpe`, `jpeg`, `pcx`, `png`, `svg`, `tif`, `tiff`, `wmf`.
+Those image formats are natively supported by OpenXml: `bmp`, `emf`, `gif`, `ico`, `jp2`, `jpe`, `jpeg`, `pcx`, `png`, `svg`, `tif`, `tiff`, `wmf`.
+
+## Inline (base 64)
+
+The library support the data URI format as specified by the IETF.
+More detailed information available on [wikipedia](http://en.wikipedia.org/wiki/Data_URI_scheme).
+
+```html
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUA
+AAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO
+9TXL0Y4OHwAAAABJRU5ErkJggg==" alt="Red dot" />
+```
+
+## Unsupported format
+
 Other extension such as `webP` must be first transformed to a supported format. You can achieve this by shipping your own implementation of `HtmlToOpenXml.IO.IWebRequest` or inherits from `HtmlToOpenXml.IO.DefaultWebRequest`.
 
 Example with nuget package [SixLabors.ImageSharp](https://www.nuget.org/packages/SixLabors.ImageSharp)
@@ -35,22 +48,16 @@ HtmlConverter converter = new HtmlConverter(mainPart, new WebPWebRequest());
 await converter.ParseBody(@"<img src='https://www.gstatic.com/webp/gallery/1.webp'>");
 ```
 
-## Inline (base 64)
+# Download of external images
 
-The library support the data URI format as specified by the IETF.
-More detailed information available on [wikipedia](http://en.wikipedia.org/wiki/Data_URI_scheme).
+Any download of images are delegated to `HtmlToOpenXml.IO.IWebRequest`.
 
-```html
-<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUA
-AAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO
-9TXL0Y4OHwAAAABJRU5ErkJggg==" alt="Red dot" />
-```
+The default implementation will handle both remote file (http(s)) and local files. Remove files are downloaded via a static instance of `System.Net.Http.HttpClient`. If you need to provide your own credentials, you can instantiate `HtmlToOpenXml.IO.DefaultWebRequest` and providing your own version of HttpClient.
 
-# Download of images
+You can resolve relative urls by providing the base image context in `DefaultWebRequest.BaseImageUrl`.
 
-The default behavior of the library is to download images through a static instance of `System.Net.Http.HttpClient`.
-The main class `HtmlConverter` accepts a `HtmlToOpenXml.IO.IWebRequest` interface.
-You can either override the existing implementation `HtmlToOpenXml.IO.DefaultWebRequest`, create a new instance and providing your `System.Net.Http.HttpClient` (typically for IoC scenario), or rolling out your own `HtmlToOpenXml.IO.IWebRequest`.
+
+Alternatively, you are free to either override the existing implementation `HtmlToOpenXml.IO.DefaultWebRequest` or rolling out your own `HtmlToOpenXml.IO.IWebRequest`.
 
 # Border support
 
@@ -73,6 +80,43 @@ The synthax is similarly to the [&lt;figcaption&gt; tag](http://www.w3schools.co
 ```
 
 or inverse the line &lt;figcaption&gt; and &lt;img&gt; to display the legend above.
+
+## SVG
+
+The converter will embed SVG as an image resource in those case:
+- inlined &lt;svg&gt; tag 
+- &lt;img&gt; with a svg source
+
+_Please note that MacOS Pages doesn't support `svg` format._
+
+If the SVG contain the title or description element, they will be used for the description of the image in Word.
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="612px" height="502.174px" viewBox="0 65.326 612 502.174" enable-background="new 0 65.326 612 502.174"
+	 xml:space="preserve">
+	<title>
+		Illustration of a Kiwi
+	</title>
+	<desc>
+		Kiwi (/ˈkiːwiː/ KEE-wee)[4] are flightless birds endemic to New Zealand of the order Apterygiformes.
+	</desc>
+        [...]
+</svg>
+```
+
+## Specify the dimension of an image
+
+The converter take care of the **width** and **height** attributes on the &lt;img&gt; tag.
+The size should be in **pixels** (px).
+
+If no dimension is specified, the image size is automatically detected through HtmlToOpenXml.ImageHeader.GetDimensions().
+This class give you the image size without reading the entire file. This code was found on [stackoverflow forum](http://stackoverflow.com/questions/111345)
+
+If only one of the two attributes is specified, the image is resized regarding the **aspect ratio**.
+
+
+***
 
 # Legacy documentation based on version prior to 2.2
 
@@ -124,13 +168,3 @@ It's possible to work with local images
 ```c#
 converter.BaseImageUrl = new Uri("C:\inetpub\wwwroot\static-assets\");
 ```
-
-## Specify the dimension of an image
-
-The converter take care of the **width** and **height** attributes on the &lt;img&gt; tag.
-The size should be in **pixels** (px).
-
-If no dimension is specified, the image size is automatically detected through HtmlToOpenXml.ImageHeader.GetDimensions().
-This class give you the image size without reading the entire file. This code was found on [stackoverflow forum](http://stackoverflow.com/questions/111345)
-
-If only one of the two attributes is specified, the image is resized regarding the **aspect ratio**.
