@@ -1,4 +1,3 @@
-# Right to Left (Rtl) and Left to Right
 
 The two major attributes are `dir` and `lang`.
 
