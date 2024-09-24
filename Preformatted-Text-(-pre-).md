@@ -1,4 +1,3 @@
-## Preformatted text (&lt;pre&gt;)
 Inside a &lt;pre&gt; tag, the spaces are conserved.
 ```html
 <pre>
