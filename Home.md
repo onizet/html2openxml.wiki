@@ -50,7 +50,7 @@ static void Main(string[]() args)
                }
 
                HtmlConverter converter = new HtmlConverter(mainPart);
-               converter.ParseHtml(html);
+               await converter.ParseBody(html);
 
                mainPart.Document.Save();
           }
