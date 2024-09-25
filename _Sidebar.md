@@ -5,6 +5,7 @@
 * [Preformatted text (&lt;pre&gt;)](PreTag)
 * [Footnote references](Footnotes)
 * [Page](PageBreak)
+* [Header and Footer](Header-and-Footer)
 * [Style](Style)
 * [RTL](Right-to-Left)
 * [Lists of Tags Supported](Tags-Supported)
