@@ -56,6 +56,12 @@ The default implementation will handle both remote file (http(s)) and local file
 
 You can resolve relative urls by providing the base image context in `DefaultWebRequest.BaseImageUrl`.
 
+```c#
+HtmlConverter converter = new(mainPart, new HtmlToOpenXml.IO.DefaultWebRequest() {
+    BaseImageUrl = "http://web.site/path/"
+})
+```
+
 
 Alternatively, you are free to either override the existing implementation `HtmlToOpenXml.IO.DefaultWebRequest` or rolling out your own `HtmlToOpenXml.IO.IWebRequest`.
 
