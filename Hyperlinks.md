@@ -13,15 +13,15 @@ These URI are valid
 ## Anchors
 
 Anchors are supported and you can turn off this option (`enabled` by default).
-Anchoring are link to a section within the document.
+Anchoring is link to a section within the document.
 
 ```c#
-converter.ExcludeLinkAnchor = true;
+converter.SupportsAnchorLinks = false;
 ```
 
 ### Anchoring top of the document
 
-There is a predefined anchor inside Word that refers to the top of the document : `#_top`. This anchor is always respected despite the status of ExcludeLinkAnchor.
+There is a predefined anchor inside Word that refers to the top of the document : `#_top`. This anchor is always respected despite the status of `SupportsAnchorLinks`.
 For user convenience, we also support the anchor `#top` as an alias.
 
 If the top anchor is missing in the Word document, it will be automatically created in the 1st paragraph of the body.
