@@ -114,7 +114,7 @@ If the SVG contain the title or description element, they will be used for the d
 ## Specify the dimension of an image
 
 The converter take care of the **width** and **height** attributes on the &lt;img&gt; tag.
-The size should be in **pixels** (px).
+The size should be in **pixels** (px), or alternatively, in **percentage** (%). You can an image to extend beyond the page boundaries by specifying `width:100%`.
 
 If no dimension is specified, the image size is automatically detected through HtmlToOpenXml.ImageHeader.GetDimensions().
 This class give you the image size without reading the entire file. This code was found on [stackoverflow forum](http://stackoverflow.com/questions/111345)
