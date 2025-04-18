@@ -136,3 +136,14 @@ Table sections are always reordered such as header-body-footer.
 ```
 
 ![Reordered table sections](https://github.com/onizet/html2openxml/blob/dev/docs/images/Table_ordersection.png)
+
+## Table Width
+
+Those width are supported:
+
+| Html         | Output in OpenXml |
+| ------------ | ----------------- |
+| `auto`       | Autofit content   |
+| `100%`       | Autofit page (default)|
+| `%`          | percentage of page width |
+| `px` or `pt` | Fixed size        |
