@@ -2,7 +2,9 @@ Numbering lists are `ol` and `ul` tags. Nested lists are supported, with a maxim
 
 ## List Styles
 
-Supported list styles are:
+### Standard 
+
+Those are the W3C list types supported.
 
 - decimal
 - disc
@@ -14,10 +16,15 @@ Supported list styles are:
 
 Alternatively, you can use the [type](https://www.w3schools.com/tags/att_ol_type.asp) attribute: `<ol type="1|a|A|i|I">`
 
-## Tiered numbering
+### Tiered numbering
 
-Mainly for headings, we were want the output to respect classic Word notation such as 1.1, 1.2, ...
-For that purpose, this library supports a non-standard list style: `decimal-tiered`.
+Numbering on headings (i.e., 1.1, 1.2, 2.1, ...) are automatically detected and we apply a non-standardised list style: `decimal-tiered`. You may also use this value on your lists.
+
+To disable the detection on headings, turn this flag off:
+
+```c#
+converter.SupportsHeadingNumbering = false;
+```
 
 ## Reset or override first number
 
