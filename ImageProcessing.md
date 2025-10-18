@@ -48,6 +48,17 @@ HtmlConverter converter = new HtmlConverter(mainPart, new WebPWebRequest());
 await converter.ParseBody(@"<img src='https://www.gstatic.com/webp/gallery/1.webp'>");
 ```
 
+# Reference external image vs embedding
+
+This library embeds the images within the document to make it an offline snapshot.
+If size is an issue for you, consider using external links which will be downloaded when the user opens the document in its viewer.
+
+```c#
+HtmlConverter converter = new HtmlConverter(mainPart) {
+    ImageProcessing = ImageProcessingMode.LinkExternal
+};
+```
+
 # Download of external images
 
 Any download of images are delegated to `HtmlToOpenXml.IO.IWebRequest`.
