@@ -60,3 +60,12 @@ Image can be clickable and redirecting to a link or anchor.
 ```
 
 ![image with link](https://github.com/onizet/html2openxml/blob/dev/docs/images/LinksAnchor_image%20link.png)
+
+## Bookmark
+
+Bookmarks are section in the OpenXml document that you can link to (things like Table of Content for instance). When the parser meet internal anchors, it will use bookmarks behind the scene.
+If for any reason you want to register a bookmark for a specific content (like Heading), you can define the bookmark with this attribute: `data-bookmark`.
+
+```html
+<h1 data-bookmark="anchor1">Heading 1.1</h1>
+```
