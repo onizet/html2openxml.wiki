@@ -13,6 +13,8 @@ Those are the W3C list types supported.
 - upper-alpha and lower-alpha
 - upper-roman and lower-roman
 - upper-greek and lower-greek
+- dash (which is not standard but convenient)
+- custom, for example: `list-style-type: '+'`
 
 Alternatively, you can use the [type](https://www.w3schools.com/tags/att_ol_type.asp) attribute: `<ol type="1|a|A|i|I">`
 
